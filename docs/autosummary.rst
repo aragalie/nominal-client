@@ -24,6 +24,7 @@
    nominal.config
    nominal.io
    nominal.io.testing
+   nominal.plotly
    nominal.io.instro
    nominal.thirdparty.matlab
    nominal.pandas
