@@ -573,23 +573,26 @@ def test_unsupported_catalog_type_only_blocks_its_table(
         con.table("points_struct")
 
 
+ANY_TYPE = sql_pb2.SqlCatalogDataType(scalar=sql_pb2.SQL_CATALOG_SCALAR_TYPE_ANY)
+
+
+@pytest.mark.parametrize(
+    "data_type",
+    [
+        pytest.param(sql_pb2.SqlCatalogDataType(scalar=sql_pb2.SQL_CATALOG_SCALAR_TYPE_VARIANT), id="variant"),
+        pytest.param(
+            sql_pb2.SqlCatalogDataType(map=sql_pb2.SqlCatalogMapType(key=ANY_TYPE, value=ANY_TYPE)), id="map-any-any"
+        ),
+    ],
+)
 @pytest.mark.parametrize("output", ["pandas", "arrow", "batches"])
-def test_points_struct_value_is_json_text(output: str) -> None:
-    """Dynamic MAP<ANY, ANY> values are returned as JSON text on every output path."""
+def test_points_struct_value_is_json_text(output: str, data_type: sql_pb2.SqlCatalogDataType) -> None:
+    """VARIANT and legacy MAP<ANY, ANY> values are returned as JSON text on every output path."""
     value = {"location": {"lat": 42.5}, "tags": ["flight", "test"], "count": 10, "valid": True}
     text = json.dumps(value)
     client = make_client(pa.table({"value": pa.array([text, None], type=pa.string())}))
-    any_type = sql_pb2.SqlCatalogDataType(scalar=sql_pb2.SQL_CATALOG_SCALAR_TYPE_ANY)
     client._clients.sql.GetSqlCatalog.return_value.sql_catalog.tables.add(
-        name="points_struct",
-        columns=[
-            sql_pb2.SqlCatalogColumn(
-                name="value",
-                type="MAP",
-                nullable=True,
-                data_type=sql_pb2.SqlCatalogDataType(map=sql_pb2.SqlCatalogMapType(key=any_type, value=any_type)),
-            )
-        ],
+        name="points_struct", columns=[sql_pb2.SqlCatalogColumn(name="value", nullable=True, data_type=data_type)]
     )
     con = nibis.connect(client)
     expr = con.table("points_struct").select("value")

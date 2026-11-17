@@ -1496,7 +1496,7 @@ requires-dist = [
     { name = "conjure-python-client", specifier = ">=3.1.0,<4" },
     { name = "ffmpeg-python", specifier = ">=0.2.0" },
     { name = "nominal-api", specifier = "==0.1509.0" },
-    { name = "nominal-api-protos", specifier = "==0.1509.0" },
+    { name = "nominal-api-protos", specifier = "==0.1539.0" },
     { name = "nominal-compute", marker = "(platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin' and extra == 'compute') or (platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux' and extra == 'compute') or (platform_machine == 'x86_64' and platform_python_implementation == 'CPython' and sys_platform == 'linux' and extra == 'compute') or (platform_machine == 'AMD64' and platform_python_implementation == 'CPython' and sys_platform == 'win32' and extra == 'compute')", specifier = "==0.1509.0" },
     { name = "nominal-ibis", marker = "extra == 'ibis'", editable = "packages/nominal-ibis" },
     { name = "nominal-streaming", marker = "(platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'armv7l' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'x86_64' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'AMD64' and platform_python_implementation == 'CPython' and sys_platform == 'win32')", specifier = "==0.11.0" },
@@ -1561,7 +1561,7 @@ wheels = [
 
 [[package]]
 name = "nominal-api-protos"
-version = "0.1509.0"
+version = "0.1539.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "googleapis-common-protos" },
@@ -1569,7 +1569,7 @@ dependencies = [
     { name = "protobuf" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/33/157b51f2e60d16088fca30327989c0dae5100ae325c2cca540a320e2d175/nominal_api_protos-0.1509.0-py3-none-any.whl", hash = "sha256:6e1828572fc7eca0239ffdba468932cdd5b576b502671ceef909509d270c826e", size = 1437836, upload-time = "2026-10-28T03:06:37.559Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/ef/c0bf32474146a0e261a77814fa84cf90102f13668a4dc08a021b59b5b619/nominal_api_protos-0.1539.0-py3-none-any.whl", hash = "sha256:a87805fabfc718b7a4aef40d8e52a75b669a9d43d05f481a7cca8914f6077f56", size = 1592107, upload-time = "2026-11-17T15:52:01.106Z" },
 ]
 
 [[package]]
